@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Which Sentient Character Are You?</title>
+
+  <meta property="og:title" content="Which Sentient Character Are You?" />
+  <meta property="og:description" content="16 soruda karakterini keşfet! #SentientQuiz" />
+  <meta property="og:image" content="https://i.imgur.com/tldC58t.png" />
+  <meta property="og:url" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="https://files.catbox.moe/8v9x2f.png" sizes="64x64">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --neon: #00ffff; --dark: #0a0a1f; --card: #1a1a3a; --hover: #2a2a5a; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://files.catbox.moe/fjg6c8.png') center/cover no-repeat fixed;
+      color: white;
+      min-height: 100vh;
+      position: relative;
+      padding-top: 60vh;
+      display: flex;
+      justify-content: center;
+    }
+    body::before {
+      content: ''; 
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(10,10,30,0.3) 0%, rgba(10,10,30,0.9) 70%);
+      z-index: 1;
+    }
+    .container { position: relative; z-index: 2; max-width: 800px; width: 90%; margin: 0 auto; }
+    .question-card {
+      background: var(--card); border: 2px solid var(--neon); border-radius: 20px;
+      padding: 25px; margin: 20px 0; box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+    .question-card:hover { transform: translateY(-5px); box-shadow: 0 0 40px rgba(_PHONE, 255, 255, 0.5); }
+    .question-text { color: var(--neon); font-weight: 600; font-size: 1.15em; text-align: center; margin-bottom: 20px; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+    .option { background: var(--hover); border: 1px solid rgba(0, 255, 255, 0.3); border-radius: 16px; padding: 16px 20px; margin: 12px 0; display: flex; align-items: center; cursor: pointer; transition: all 0.2s ease; font-size: 0.98em; }
+    .option:hover { background: rgba(0, 255, 255, 0.15); border-color: var(--neon); transform: scale(1.02); }
+    input[type="radio"] { margin-right: 15px; accent-color: var(--neon); transform: scale(1.2); }
+    .submit-btn { display: block; width: 100%; max-width: 380px; margin: 60px auto; padding: 18px; background: linear-gradient(45deg, var(--neon), #ff00ff); color: white; border: none; border-radius: 50px; font-size: 1.3em; font-weight: 700; cursor: pointer; box-shadow: 0 0 35px rgba(0, 255, 255, 0.6); transition: all 0.3s; }
+    .submit-btn:hover { transform: translateY(-4px); box-shadow: 0 0 50px rgba(0, 255, 255, 0.8); }
+    #result { margin: 70px auto; padding: 35px; background: var(--card); border: 2px solid var(--neon); border-radius: 24px; text-align: center; box-shadow: 0 0 50px rgba(0, 255, 255, 0.4); max-width: 800px; display: none; }
+    .share-btn { margin: 10px; padding: 12px 28px; background: linear-gradient(45deg,#00ffff, #ff00ff) ; color: white; text-decoration: none; border-radius: 50px; font-size: 0.9em; display: inline-block; cursor: pointer; border: none; box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); transition:all 0.3s ease; position:relative; overflow: hidden; }
+    .share-buttons { margin: 20px 0; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .share-btn::before {content:'';position: absolute; top: 0; left:-100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2),transparent); transition: 0.5s;}
+    .share-btn:hover::before { left: 100%;}
+    .share-btn:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(0, 255, 255, нових 0.8), 0 0 50px rgba(255, 0, 255, 0.5);}
+    .designer-signature { margin-top: 45px; font-size: 1.1em; text-align: center; font-style: italic; font-weight: 600; background: linear-gradient(90deg, #00ffff, #ff00ff, #ffffff, #00ffff); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); animation: shimmer 2s infinite linear; }
+    .designer-signature a { background: linear-gradient(90deg, #00ffff, #ff00ff); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; text-decoration: none; transition: all 0.3s ease; }
+    .designer-signature a:hover { background: linear-gradient(90deg, #ff00ff, #00ffff, #ffffff); -webkit-background-clip: text; background-clip: text; text-shadow: 0 0 30px rgba(255, 0, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.6); transform: scale(1.05); }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    /* === TAM KART GÖRSELİ === */
+    .full-card-container {
+      width: 340px;
+      margin: 40px auto;
+      animation: float 3s infinite ease-in-out;
+      transition: all 0.4s ease;
+    }
+    .full-card-img {
+      width: 100%;
+      height: auto;
+      border-radius: 28px;
+      box-shadow: 0 0 50px rgba(0, 255, 255, 0.6), 0 0 100px rgba(0, 255, 255, 0.3);
+      transition: all 0.4s ease;
+    }
+    .full-card-container:hover .full-card-img {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 80px rgba(0, 255, 255, 0.9), 0 0 140px rgba(255, 0, 255, 0.5);
+    }
+
+    @media (max-width: 600px) { 
+      body { padding-top: 50vh; } 
+      .container { width: 95%; } 
+      .full-card-container { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <form id="quiz">
+      <button type="button" class="submit-btn" onclick="calculateResult()">WHO AM I?</button>
+    </form>
+
+    <div class="designer-signature">
+      Designed & Developed by <a href="https://x.com/1stofthekumans" target="_blank">@1stofthekumans</a><br>© 2025
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // === 8 KARAKTER (SADECE KART GÖRSELİ) ===
+    const legends = {
+      ShadHaq: { name: "Shad Haq", handle: "@Shadhaq", card: "https://files.catbox.moe/2zc9bl.png" },
+      MissSentient: { name: "Sachi Kamiya", handle: "@0xsachi", card: "https://files.catbox.moe/cepsbh.png" },
+      HimanshuTyagi: { name: "Himanshu Tyagi", handle: "@hstyagi", card: "https://files.catbox.moe/irjy10.png" },
+      VivekKolli: { name: "Vivek Kolli", handle: "@vivekkolli", card: "https://files.catbox.moe/0b683r.png" },
+      Sandeep: { name: "Sandeep", handle: "@sandeepnailwal", card: "https://files.catbox.moe/kb8atj.png" },
+      AbhishekSaxena: { name: "Abhishek Saxena", handle: "@abhishek095", card: "https://files.catbox.moe/l118yg.png" },
+      OlegGolev: { name: "Oleg Golev", handle: "@oleg_golev", card: "https://files.catbox.moe/dcljac.png" },
+      Scalp: { name: "Scalp", handle: "@scalprkipto", card: "https://files.catbox.moe/vk7uit.png" }
+    };
+
+    // === DOĞRU CEVAPLAR ===
+    const correct = {
+      ShadHaq: { q1: 'A', q2: 'A' },
+      MissSentient: { q3: 'B', q4: 'B' },
+      HimanshuTyagi: { q5: 'A', q6: 'B' },
+      VivekKolli: { q7: 'A', q8: 'A' },
+      Sandeep: { q9: 'A', q10: 'A' },
+      AbhishekSaxena: { q11: 'A', q12: 'B' },
+      OlegGolev: { q13: 'B', q14: 'B' },
+      Scalp: { q15: 'A', q16: 'B' }
+    };
+
+    // === 16 SORU (TAM) ===
+    const questions = [
+      { id: 'q1', text: "You've landed in a new country. What would you do in the first hour?", options: ["I've even become an influencer, I'm in the story!", "I still use Translate to say “where is the bathroom?"] },
+      { id: 'q2', text: "What are you good at?", options: ["Marketing", "Coding"] },
+      { id: 'q3', text: "Which language would you like to learn?", options: ["English", "Japanese"] },
+      { id: 'q4', text: "Phone at 1% battery — which app do you keep open?", options: ["Instagram", "X (Twitter)"] },
+      { id: 'q5', text: "You're at a cocktail party. Which one would you choose?", options: ["H2O – iced, lemon, plain but king!", "I take my mojito and dance with mint leaves!"] },
+      { id: 'q6', text: "Which haircut do you prefer?", options: ["Trendy fade – 1 hour at the salon, 100 likes on X!", "Practical & Simple – Ready in 3 minutes, perfect for any occasion!"] },
+      { id: 'q7', text: "What would you like to study outside of your profession?", options: ["Sports analytics – data on the field, victory in the stands!", "Flight school – I'll wave to the clouds!"] },
+      { id: 'q8', text: "At dinner, the boss called and said, “You need to give an urgent presentation in the morning.” What do you do?", options: ["Data + strategy – Slides ready in 30 minutes", "I need to watch my TV show; I'll take care of the presentation later."] },
+      { id: 'q9', text: "Free plane ticket — where to?", options: ["Iceland", "Maldives"] },
+      { id: 'q10', text: "Best food on Earth?", options: ["Butter chicken & rice", "Pizza"] },
+      { id: 'q11', text: "You've just finished a marathon, drenched in sweat, heart rate 180... How do you feel?", options: ["I need to keep my pulse steady", "I think I'll call an ambulance!"] },
+      { id: 'q12', text: "Time machine — who do you meet?", options: ["Satoshi Nakamoto", "Jesus"] },
+      { id: 'q13', text: "On the dance floor — your move?", options: ["Robot dance", "Break dance"] },
+      { id: 'q14', text: "“Ever organized an event?”", options: ["No!", "Yes!"] },
+      { id: 'q15', text: "You started a YouTube channel. What is your first video about?", options: ["Research on Web3 and Cryptocurrencies - of course, DYOR!", "Match analysis, statistics show!"] },
+      { id: 'q16', text: "Describe yourself in 2 words?", options: ["Tense and Nervous", "Patient and Calm"] }
+    ];
+
+    // === SORULARI YÜKLE ===
+    window.addEventListener('load', () => {
+      shuffleArray(questions);
+      const container = document.querySelector('#quiz');
+      const submitBtn = container.querySelector('.submit-btn');
+      container.innerHTML = '';
+      container.appendChild(submitBtn);
+
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        const displayName = `q${idx + 1}`;
+        card.innerHTML = `
+          <div class="question-text">${idx + 1}. ${q.text}</div>
+          <label class="option"><input type="radio" name="${displayName}" value="A" data-original="${q.id}"> ${q.options[0]}</label>
+          <label class="option"><input type="radio" name="${displayName}" value="B" data-original="${q.id}"> ${q.options[1]}</label>
+        `;
+        container.insertBefore(card, submitBtn);
+      });
+    });
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // === SONUÇ HESAPLA ===
+    function calculateResult() {
+      for (let i = 1; i <= 16; i++) {
+        if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+          alert(
+            "TR: Lütfen tüm soruları cevaplayın!\n" +
+            "EN: Please answer all questions!\n" +
+            "CN: 请回答所有问题！"
+          );
+          return;
+        }
+      }
+
+      const scores = {};
+      const completed = [];
+      Object.keys(correct).forEach(char => scores[char] = 0);
+
+      for (let displayOrder = 1; displayOrder <= 16; displayOrder++) {
+        const checked = document.querySelector(`input[name="q${displayOrder}"]:checked`);
+        const originalId = checked.getAttribute('data-original');
+        const userAnswer = checked.value;
+
+        for (const char in correct) {
+          if (correct[char][originalId] === userAnswer) {
+            scores[char]++;
+            if (scores[char] === 2 && !completed.find(c => c.char === char)) {
+              completed.push({ char: char, at: displayOrder });
+            }
+          }
+        }
+      }
+
+      let winner = null;
+      if (completed.length > 0) {
+        completed.sort((a, b) => a.at - b.at);
+        winner = completed[0].char;
+      } else {
+        const maxScore = Math.max(...Object.values(scores));
+        const topChars = Object.keys(scores).filter(c => scores[c] === maxScore);
+        winner = topChars[Math.floor(Math.random() * topChars.length)];
+      }
+
+      const l = legends[winner];
+      const resultDiv = document.getElementById("result");
+
+      resultDiv.innerHTML = `
+        <div class="full-card-container">
+          <img src="${l.card}" alt="Sentient Card" class="full-card-img" onerror="this.src='https://i.imgur.com/0jYxKxY0.jpg'">
+        </div>
+
+        <div style="margin: 30px 0 20px; text-align: center;">
+          <select id="share-lang" style="padding: 10px 15px; border-radius: 15px; border: 2px solid #00ffff; background: #0a0a1f; color: white; font-size: 1em;">
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="cn">中文</option>
+          </select>
+        </div>
+
+        <div class="share-buttons">
+          <a href="#" id="share-x" class="share-btn">Share on X</a>
+          <button id="generate-card" class="share-btn">Download Card</button>
+        </div>
+      `;
+
+      const sig = document.createElement('div');
+      sig.className = 'designer-signature';
+      sig.innerHTML = `Designed & Developed by <a href="https://x.com/1stofthekumans" target="_blank">@1stofthekumans</a><br>© 2025`;
+      resultDiv.appendChild(sig);
+
+      resultDiv.style.display = "block";
+      resultDiv.scrollIntoView({ behavior: 'smooth' });
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+      // PAYLAŞ
+      document.getElementById("share-x").onclick = (e) => {
+        e.preventDefault();
+        const lang = document.getElementById("share-lang").value;
+        const quizUrl = window.location.href.split('?')[0];
+        const texts = {
+          en: `gSenti fam, check this out!\nThe "Which Sentient Character Are You?" quiz said my @SentientAGI character is ${l.handle}.\n\nTry it out and share your character with the community! → ${quizUrl}\n\n#SentientQuiz #SentientAGI @SentientTurkiye @sentient_zh 
+@vivekkolli @oleg_golev @0xsachi @shad_haq_ @qzxcle @scalpkripto`,
+          tr: `gSenti millet, buna mutlaka bakın!\n"Which Sentient Character Are You?" testi @SentientAGI karakterimin ${l.handle} olduğunu söyledi.\n\nSen de dene ve hangi karakter olduğunu toplulukla paylaş!→ ${quizUrl}\n\n#SentientQuiz #SentientAGI @SentientTurkiye @sentient_zh 
+@vivekkolli @oleg_golev @0xsachi @shad_haq_ @qzxcle @scalpkripto`,
+          cn: `gSenti 大家庭，看看这个！\n「你是哪種智能角色？」測試顯示，我的 @SentientAGI 角色是 ${l.handle}。\n\n快来试试 → ${quizUrl}\n\n你也來試試，並與社群分享你是哪種性格！→ ${quizUrl}\n\n#SentientQuiz #SentientAGI @SentientTurkiye @sentient_zh 
+@vivekkolli @oleg_golev @0xsachi @shad_haq_ @qzxcle @scalpkripto`,
+        };
+        window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(texts[lang])}`, '_blank');
+      };
+
+            // İNDİR - YENİ PENCERE İLE
+      document.getElementById("generate-card").onclick = () => {
+        const downloadWindow = window.open('', '_blank', 'width=500,height=400,menubar=no,toolbar=no,location=no');
+        downloadWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Download Card</title>
+            <style>
+              body { 
+                font-family: Arial, sans-serif; 
+                background: #0a0a1f; 
+                color: white; 
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+                justify-content: center; 
+                height: 100vh; 
+                margin: 0; 
+                padding: 20px;
+                text-align: center;
+              }
+              .download-btn { 
+                background: linear-gradient(45deg, #00ffff, #ff00ff);
+                color: white;
+                border: none;
+                padding: 15px 30px;
+                border-radius: 25px;
+                font-size: 16px;
+                cursor: pointer;
+                margin: 15px 0;
+                text-decoration: none;
+                display: inline-block;
+                transition: transform 0.3s;
+              }
+              .download-btn:hover {
+                transform: scale(1.05);
+              }
+              .info { 
+                margin-bottom: 15px; 
+                font-size: 14px;
+                line-height: 1.4;
+              }
+              .thank-you {
+                font-size: 22px;
+                font-weight: bold;
+                font-style: italic;
+                margin: 20px 0;
+                background: linear-gradient(45deg, #00ffff, #ff00ff);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+                animation: blink 2s infinite alternate;
+              }
+              .appreciation {
+                font-size: 18px;
+                font-weight: bold;
+                font-style: italic;
+                margin: 15px 0;
+                background: linear-gradient(45deg, #ff00ff, #00ffff);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+                animation: blink 2s infinite alternate-reverse;
+              }
+              .close-btn {
+                background: #333; 
+                color: white; 
+                border: none; 
+                padding: 10px 20px; 
+                border-radius: 15px; 
+                cursor: pointer; 
+                margin-top: 15px;
+                transition: background 0.3s;
+              }
+              .close-btn:hover {
+                background: #555;
+              }
+              @keyframes blink {
+                0%, 100% {
+                opacity: 1;
+                filter: brightness(1);
+              }
+              50% {   
+                 opacity: 0.7;
+                 filter: brightness(1.5);
+              }  
+            }    
+            </style>
+          </head>
+          <body>
+            <div class="thank-you">🌟 Thank you for taking the quiz! 🌟</div>
+            <div class="info">Your Sentient character card is ready to download!</div>
+            <a href="${l.card}" download="${l.handle.replace('@', '')}_sentient_card.png" class="download-btn">Download Card</a>
+            <div class="info">After downloading, you can close this window and return to the quiz to share your result with the community!</div>
+            <div class="appreciation">We appreciate you being part of the gSenti family! 💙</div>
+            <button onclick="window.close()" class="close-btn">Close Window</button>
+          </body>
+          </html>
+        `);
+        downloadWindow.document.close();
+      };
+    }
+  </script>
+</body>
+</html>
